@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>骨格診断ヒアリング</title>
+
+  <!-- ゴシック（オンライン環境で反映） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --g1:#ffe2f0;
+      --g2:#e7dcff;
+      --g3:#dceaff;
+
+      --ink:#3b3f4a;
+      --ink2:#666c7a;
+      --ink3:#8a91a3;
+
+      --shadow: 0 18px 60px rgba(28, 20, 40, .12);
+      --shadow2: 0 10px 30px rgba(28, 20, 40, .10);
+
+      --a1:#caa0ff;
+      --a2:#ffb6d6;
+      --a3:#9ad7ff;
+
+      --radius: 20px;
+
+      /* card pastel backgrounds per key */
+      --bgA: linear-gradient(135deg, rgba(255,216,232,.85), rgba(255,238,246,.72));
+      --bgB: linear-gradient(135deg, rgba(232,222,255,.85), rgba(245,241,255,.72));
+      --bgC: linear-gradient(135deg, rgba(220,240,255,.85), rgba(241,250,255,.72));
+      --bgNA: linear-gradient(135deg, rgba(245,245,248,.85), rgba(255,255,255,.70));
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 760px at 15% 10%, rgba(255,182,214,.55), transparent 62%),
+        radial-gradient(1200px 760px at 85% 25%, rgba(202,160,255,.45), transparent 60%),
+        radial-gradient(900px 680px at 50% 105%, rgba(154,215,255,.45), transparent 60%),
+        linear-gradient(135deg, var(--g1), var(--g2), var(--g3));
+      background-attachment: fixed;
+    }
+
+    .wrap{ max-width: 920px; margin: 0 auto; padding: 26px 16px 80px; }
+
+    header{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:14px; flex-wrap:wrap;
+      margin-bottom: 10px;
+    }
+    h1{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: #343844;
+    }
+    .sub{
+      margin-top: 8px;
+      font-size: 13px;
+      line-height: 1.85;
+      color: var(--ink2);
+      max-width: 760px;
+    }
+
+    .card{
+      margin-top:14px;
+      background: rgba(255,255,255,.70);
+      border: 1px solid rgba(255,255,255,.62);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .progress{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      font-size: 12px; color: var(--ink3);
+    }
+    .bar{
+      height: 10px;
+      flex: 1;
+      border-radius: 999px;
+      overflow:hidden;
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(255,255,255,.60);
+      box-shadow: var(--shadow2);
+    }
+    .bar > div{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, var(--a1), var(--a2), var(--a3));
+      transition: width .28s ease;
+    }
+
+    .qtitle{
+      margin: 16px 0 10px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #3a3f4a;
+      letter-spacing: .01em;
+    }
+
+    .point{
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--ink2);
+      line-height: 1.85;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.62);
+      border: 1px solid rgba(255,255,255,.60);
+    }
+    .point strong{ color: #4b4f5d; font-weight: 700; }
+
+    .options{ display:grid; gap:10px; }
+    label.opt{
+      display:flex; gap:10px; align-items:flex-start;
+      padding: 12px 12px;
+      border-radius: 16px;
+      cursor:pointer;
+      background: rgba(255,255,255,.60);
+      border: 1px solid rgba(255,255,255,.62);
+      transition: transform .08s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+      box-shadow: 0 6px 18px rgba(28, 20, 40, .06);
+    }
+    label.opt:hover{
+      transform: translateY(-1px);
+      border-color: rgba(202,160,255,.65);
+      background: linear-gradient(135deg, rgba(255,226,240,.62), rgba(231,220,255,.55));
+      box-shadow: 0 10px 26px rgba(28, 20, 40, .09);
+    }
+    input[type="radio"]{
+      margin-top: 3px;
+      transform: scale(1.12);
+      accent-color: #b58cff;
+    }
+    .opt .txt{ color: var(--ink); line-height: 1.65; }
+
+    .hint{
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--ink3);
+      line-height: 1.85;
+    }
+
+    .btnrow{ display:flex; flex-wrap:wrap; gap:10px; margin-top: 16px; }
+    button{
+      border: 1px solid rgba(255,255,255,.62);
+      background: rgba(255,255,255,.62);
+      color: var(--ink);
+      padding: 10px 14px;
+      border-radius: 16px;
+      cursor:pointer;
+      box-shadow: 0 8px 20px rgba(28, 20, 40, .06);
+      transition: transform .08s ease, box-shadow .18s ease, opacity .18s ease;
+    }
+    button:hover{
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(28, 20, 40, .10);
+    }
+    button.primary{
+      border: none;
+      background: linear-gradient(90deg, var(--a1), var(--a2), var(--a3));
+      color: #2f2b3a;
+      font-weight: 800;
+    }
+    button:disabled{ opacity:.55; cursor:not-allowed; transform:none; box-shadow: none; }
+
+    /* result */
+    .result h2{
+      margin: 0 0 8px;
+      font-size: 20px;
+      font-weight: 800;
+      color: #343844;
+      letter-spacing: .01em;
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.70);
+      border: 1px solid rgba(255,255,255,.62);
+      color: var(--ink2);
+      font-size: 12px;
+      box-shadow: var(--shadow2);
+      margin-top: 8px;
+    }
+    .mono{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 12px;
+      color: var(--ink2);
+    }
+    .badge{
+      display:inline-flex;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.78);
+      border: 1px solid rgba(71,77,90,.08);
+      color: var(--ink2);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .grid{
+      display:grid; gap:12px;
+      grid-template-columns: 1fr;
+      margin-top: 14px;
+    }
+    @media (min-width: 860px){
+      .grid{ grid-template-columns: 1fr 1fr 1fr; }
+    }
+    .stat{
+      border-radius: 18px;
+      padding: 14px 14px;
+      background: rgba(255,255,255,.66);
+      border: 1px solid rgba(255,255,255,.62);
+      box-shadow: var(--shadow2);
+    }
+    .stat .k{ font-size: 12px; color: var(--ink3); letter-spacing: .02em; font-weight: 700; }
+    .stat .v{ font-size: 24px; font-weight: 900; margin-top: 6px; color: #3a3f4a; }
+    .stat .p{ font-size: 12px; color: var(--ink2); margin-top: 6px; }
+
+    /* answer cards */
+    .cardsWrap{
+      margin-top: 14px;
+      border-radius: 18px;
+      padding: 12px;
+      background: rgba(255,255,255,.60);
+      border: 1px solid rgba(255,255,255,.62);
+      box-shadow: var(--shadow2);
+    }
+    .cardsTitle{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding: 4px 6px 10px;
+      color: var(--ink2);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .cards{
+      display:grid;
+      gap:10px;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 680px){
+      .cards{ grid-template-columns: 1fr 1fr; }
+    }
+    @media (min-width: 980px){
+      .cards{ grid-template-columns: 1fr 1fr 1fr; }
+    }
+
+    .acard{
+      border-radius: 16px;
+      padding: 12px 12px;
+      border: 1px solid rgba(255,255,255,.75);
+      box-shadow: 0 10px 26px rgba(28, 20, 40, .08);
+      overflow:hidden;
+      position: relative;
+    }
+    .acard.a{ background: var(--bgA); }
+    .acard.b{ background: var(--bgB); }
+    .acard.c{ background: var(--bgC); }
+    .acard.na{ background: var(--bgNA); }
+
+    .acard::after{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: linear-gradient(90deg, rgba(202,160,255,.16), rgba(255,182,214,.14), rgba(154,215,255,.14));
+      filter: blur(14px);
+      z-index:0;
+      opacity:.35;
+    }
+    .acard > *{ position: relative; z-index:1; }
+
+    .acTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .acLeft{
+      display:flex;
+      align-items:baseline;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .acNo{
+      font-weight: 900;
+      color:#3a3f4a;
+      font-size: 13px;
+      letter-spacing:.02em;
+    }
+    .acCode{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 12px;
+      color: var(--ink2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.70);
+      border: 1px solid rgba(255,255,255,.80);
+    }
+    .acKey{
+      font-weight: 900;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.82);
+      border: 1px solid rgba(255,255,255,.85);
+      color: #3a3f4a;
+      letter-spacing:.03em;
+    }
+    .acQ{
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--ink2);
+      line-height: 1.55;
+    }
+    .acAns{
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--ink);
+      line-height: 1.55;
+      font-weight: 700;
+    }
+
+    .cta{
+      margin-top: 16px;
+      padding: 14px 14px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255,226,240,.75), rgba(231,220,255,.65), rgba(220,234,255,.70));
+      border: 1px solid rgba(255,255,255,.65);
+      box-shadow: var(--shadow2);
+      font-weight: 900;
+      line-height: 1.7;
+      color: #3a3f4a;
+    }
+    .tiny{
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--ink3);
+      line-height: 1.85;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>骨格診断ヒアリング</h1>
+        <div class="sub">
+          ここで出るのは「決定」ではなく、A / B / C の要素を整理するためのヒアリング情報です。<br>
+          迷う質問があっても大丈夫。近いものを選んで、最後に下のボタンから結果をコピーしてDMで送ってください。
+        </div>
+      </div>
+    </header>
+
+    <div class="card" id="quizCard">
+      <div class="progress">
+        <div id="stepLabel">Q1 / 12</div>
+        <div class="bar"><div id="barFill"></div></div>
+        <div id="pctLabel">0%</div>
+      </div>
+
+      <h2 class="qtitle" id="qText">読み込み中…</h2>
+      <div class="options" id="opts"></div>
+
+      <div class="point" id="pointBox"></div>
+      <div class="hint" id="hint"></div>
+
+      <div class="btnrow">
+        <button id="prevBtn">戻る</button>
+        <button class="primary" id="nextBtn" disabled>次へ</button>
+        <button id="resetBtn">最初から</button>
+      </div>
+    </div>
+
+    <div class="card result" id="resultCard" style="display:none;">
+      <h2>ヒアリング結果</h2>
+      <div class="pill">
+        <span class="badge">A / B / C の内訳</span>
+        <span id="resultMeta" class="mono"></span>
+      </div>
+
+      <div class="grid" id="stats"></div>
+
+      <div class="cardsWrap">
+        <div class="cardsTitle">
+          <span>回答カード（Q番号・記号が全部わかる）</span>
+          <span class="mono" id="answersInline"></span>
+        </div>
+        <div class="cards" id="answerCards"></div>
+      </div>
+
+      <div class="cta">
+        下のボタンから結果をコピーして、DMで送ってください！
+      </div>
+
+      <div class="btnrow" style="margin-top:14px;">
+        <button class="primary" id="restartBtn">もう一回ヒアリング</button>
+        <button id="copyBtn">結果をコピー</button>
+      </div>
+
+      <div class="tiny">
+        A / B / C は要素の傾向を整理するための記号です。ここだけで決めつけず、写真写り・素材の似合い方なども合わせて見ていくのがおすすめです。
+      </div>
+    </div>
+  </div>
+
+<script>
+  // ---- 質問データ（12問：膝の皿は削除済み） ----
+  const QUESTIONS = [
+    { q: "肩の印象に近いのは？",
+      point: "見極めポイント：肩先〜鎖骨周りの「厚み」「なだらかさ」「骨感（関節）」をチェック。",
+      hint: "鏡で肩先から鎖骨周りを見て、いちばん近いものを選んでください。",
+      a: [
+        { t:"肩幅がしっかり・厚みを感じる", key:"A", optionLabel:"a" },
+        { t:"肩はなだらか・華奢に見える", key:"B", optionLabel:"b" },
+        { t:"肩幅はあるが骨感（関節）が目立つ", key:"C", optionLabel:"c" },
+      ]
+    },
+    { q: "鎖骨はどれに近い？",
+      point: "見極めポイント：鎖骨の「出方」「影の濃さ」「ラインのくっきり感」。",
+      hint: "光の当たる場所で見ると判断しやすいです。",
+      a: [
+        { t:"あまり目立たない（出にくい）", key:"A", optionLabel:"a" },
+        { t:"くっきり出やすい", key:"B", optionLabel:"b" },
+        { t:"出るが骨の大きさ・角ばりも感じる", key:"C", optionLabel:"c" },
+      ]
+    },
+    { q: "首の長さの印象は？",
+      point: "見極めポイント：首の「長さ」と「詰まり感」。写真で見ると分かりやすいです。",
+      hint: "髪を上げる or 鏡で鎖骨〜顎までの距離を見てください。",
+      a: [
+        { t:"短め〜詰まりやすい印象", key:"A", optionLabel:"a" },
+        { t:"長めでスッと見える印象", key:"B", optionLabel:"b" },
+        { t:"長め〜普通だが筋や骨感も出やすい", key:"C", optionLabel:"c" },
+      ]
+    },
+    { q: "上半身の厚みは？",
+      point: "見極めポイント：横から見たときの「立体感」。Tシャツで着膨れしやすいかもヒント。",
+      hint: "横向きの姿を鏡でチェックしてみてください。",
+      a: [
+        { t:"厚みが出やすく、立体的", key:"A", optionLabel:"a" },
+        { t:"薄めで、上半身が平面的", key:"B", optionLabel:"b" },
+        { t:"厚みよりフレーム感が強い", key:"C", optionLabel:"c" },
+      ]
+    },
+    { q: "胸の位置の印象は？",
+      point: "見極めポイント：高低の雰囲気でOK。インナーで変わるので「普段の印象」で。",
+      hint: "迷ったら“高め/低めに見える気がする”で大丈夫です。",
+      a: [
+        { t:"位置が高めに見える", key:"A", optionLabel:"a" },
+        { t:"位置が低めに見える", key:"B", optionLabel:"b" },
+        { t:"高低より骨格の存在感が勝つ", key:"C", optionLabel:"c" },
+      ]
+    },
+    { q: "ウエストのくびれは？",
+      point: "見極めポイント：くびれの「作りやすさ」。ベルトやリボンでメリハリが出るかもヒント。",
+      hint: "ラインの出方（メリハリの出方）で選んでください。",
+      a: [
+        { t:"くびれはあるが直線的に見えやすい", key:"A", optionLabel:"a" },
+        { t:"くびれが出やすくメリハリが作りやすい", key:"B", optionLabel:"b" },
+        { t:"くびれより骨盤や腰骨のラインが目立つ", key:"C", optionLabel:"c" },
+      ]
+    },
+    { q: "腰〜骨盤まわりの印象は？",
+      point: "見極めポイント：腰位置の「高さ/低さ」、骨盤の「存在感」。パンツ選びで困る点も参考に。",
+      hint: "迷ったら“ボトムで悩みやすいところ”を思い出してください。",
+      a: [
+        { t:"腰位置が高め・コンパクトにまとまりやすい", key:"A", optionLabel:"a" },
+        { t:"腰位置が低め・下半身に重心が来やすい", key:"B", optionLabel:"b" },
+        { t:"骨盤や腰骨がしっかりしている", key:"C", optionLabel:"c" },
+      ]
+    },
+    { q: "二の腕の印象は？",
+      point: "見極めポイント：二の腕の「ハリ」「柔らかさ」「長さ感」。力を抜いた状態で確認。",
+      hint: "鏡で正面・横から見て近いものを選んでください。",
+      a: [
+        { t:"ハリがあり、筋肉感が出やすい", key:"A", optionLabel:"a" },
+        { t:"柔らかく、細めに見えやすい", key:"B", optionLabel:"b" },
+        { t:"長さ感があり、骨感（関節）も出やすい", key:"C", optionLabel:"c" },
+      ]
+    },
+    { q: "手首・足首の関節は？",
+      point: "見極めポイント：関節の「目立ちやすさ」。時計やバングルの馴染み方もヒント。",
+      hint: "細さ/骨感の印象で選んでください。",
+      a: [
+        { t:"関節は目立ちにくい", key:"A", optionLabel:"a" },
+        { t:"細くて小さい", key:"B", optionLabel:"b" },
+        { t:"関節が大きめで骨感がある", key:"C", optionLabel:"c" },
+      ]
+    },
+    { q: "指の印象は？",
+      point: "見極めポイント：指の「長さ」「関節の出方」「繊細さ」。ネイルが映える印象も参考に。",
+      hint: "写真で見ると分かりやすいです。",
+      a: [
+        { t:"短め〜標準で、むっちりしやすい", key:"A", optionLabel:"a" },
+        { t:"細く長い、繊細", key:"B", optionLabel:"b" },
+        { t:"長めで関節がしっかり", key:"C", optionLabel:"c" },
+      ]
+    },
+    { q: "肌質の傾向は？",
+      point: "見極めポイント：肌の「ハリ」「やわらかさ」「マット感」。触った感触の印象でOK。",
+      hint: "乾燥肌かどうかより“見た目の質感”に近いものを。",
+      a: [
+        { t:"ハリがあり弾力を感じる", key:"A", optionLabel:"a" },
+        { t:"やわらかく薄めに感じる", key:"B", optionLabel:"b" },
+        { t:"ドライ寄りでマットに見えやすい", key:"C", optionLabel:"c" },
+      ]
+    },
+    { q: "似合うと言われやすい服の方向は？",
+      point: "見極めポイント：“しっくり”の方向。盛りすぎず、自然に褒められる系を優先。",
+      hint: "迷ったら“普段よく褒められる雰囲気”でOK。",
+      a: [
+        { t:"シンプル・きれいめ・上質ベーシック", key:"A", optionLabel:"a" },
+        { t:"フェミニン・軽やか・柔らか素材", key:"B", optionLabel:"b" },
+        { t:"ラフ・カジュアル・ざっくり素材", key:"C", optionLabel:"c" },
+      ]
+    },
+  ];
+
+  const $ = (id) => document.getElementById(id);
+
+  let step = 0;
+  const answers = Array(QUESTIONS.length).fill(null);
+
+  function calcCounts(){
+    const counts = {A:0, B:0, C:0};
+    answers.forEach((pick, i) => {
+      if (pick == null) return;
+      const opt = QUESTIONS[i].a[pick];
+      counts[opt.key] += 1;
+    });
+    return counts;
+  }
+
+  function pct(n, total){
+    if (!total) return 0;
+    return Math.round((n / total) * 100);
+  }
+
+  function answersStringInline(){
+    return answers.map((pick, i) => {
+      const no = i + 1;
+      if (pick == null) return `${no}-?`;
+      const opt = QUESTIONS[i].a[pick];
+      return `${no}-${opt.optionLabel}(${opt.key})`;
+    }).join("  ");
+  }
+
+  function summaryString(counts){
+    const total = QUESTIONS.length;
+    const pA = pct(counts.A, total);
+    const pB = pct(counts.B, total);
+    const pC = pct(counts.C, total);
+    return `A ${counts.A}/${total} (${pA}%)  |  B ${counts.B}/${total} (${pB}%)  |  C ${counts.C}/${total} (${pC}%)`;
+  }
+
+  function render(){
+    const totalQ = QUESTIONS.length;
+    const q = QUESTIONS[step];
+
+    $("qText").textContent = q.q;
+
+    const parts = (q.point || "").split("：");
+    if (parts.length >= 2){
+      $("pointBox").innerHTML = `<strong>${parts[0]}：</strong>${parts.slice(1).join("：")}`;
+    } else {
+      $("pointBox").textContent = q.point || "";
+    }
+
+    $("hint").textContent = q.hint || "";
+
+    $("stepLabel").textContent = `Q${step+1} / ${totalQ}`;
+    const pctNow = Math.round((step)/totalQ * 100);
+    $("pctLabel").textContent = `${pctNow}%`;
+    $("barFill").style.width = `${(step)/totalQ*100}%`;
+
+    const opts = $("opts");
+    opts.innerHTML = "";
+    q.a.forEach((opt, idx) => {
+      const label = document.createElement("label");
+      label.className = "opt";
+      label.innerHTML = `
+        <input type="radio" name="q${step}" ${answers[step]===idx ? "checked":""}/>
+        <div class="txt">${opt.t}</div>
+      `;
+      label.querySelector("input").addEventListener("change", () => {
+        answers[step] = idx;
+        $("nextBtn").disabled = false;
+      });
+      opts.appendChild(label);
+    });
+
+    $("prevBtn").disabled = step === 0;
+    $("nextBtn").textContent = (step === totalQ - 1) ? "結果を見る" : "次へ";
+    $("nextBtn").disabled = answers[step] == null;
+  }
+
+  function buildAnswerCards(){
+    const wrap = $("answerCards");
+    wrap.innerHTML = "";
+
+    answers.forEach((pick, i) => {
+      const no = i + 1;
+
+      let code = `${no}-?`;
+      let key = "-";
+      let ansTxt = "未回答";
+      let cls = "na";
+
+      if (pick != null){
+        const opt = QUESTIONS[i].a[pick];
+        code = `${no}-${opt.optionLabel}`;
+        key = opt.key;
+        ansTxt = opt.t;
+        cls = (key === "A") ? "a" : (key === "B") ? "b" : (key === "C") ? "c" : "na";
+      }
+
+      const card = document.createElement("div");
+      card.className = `acard ${cls}`;
+      card.innerHTML = `
+        <div class="acTop">
+          <div class="acLeft">
+            <div class="acNo">Q${no}</div>
+            <div class="acCode">${code}</div>
+          </div>
+          <div class="acKey">${key}</div>
+        </div>
+        <div class="acQ">${QUESTIONS[i].q}</div>
+        <div class="acAns">${ansTxt}</div>
+      `;
+      wrap.appendChild(card);
+    });
+
+    $("answersInline").textContent = answersStringInline();
+  }
+
+  function showResult(){
+    const total = QUESTIONS.length;
+    const c = calcCounts();
+
+    $("quizCard").style.display = "none";
+    $("resultCard").style.display = "block";
+
+    $("resultMeta").textContent = summaryString(c);
+
+    const stats = $("stats");
+    stats.innerHTML = "";
+
+    const items = [
+      { label:"A", n:c.A, p:pct(c.A, total) },
+      { label:"B", n:c.B, p:pct(c.B, total) },
+      { label:"C", n:c.C, p:pct(c.C, total) },
+    ];
+
+    items.forEach(it => {
+      const div = document.createElement("div");
+      div.className = "stat";
+      div.innerHTML = `
+        <div class="k">${it.label}</div>
+        <div class="v">${it.n} / ${total}</div>
+        <div class="p">${it.p}%</div>
+      `;
+      stats.appendChild(div);
+    });
+
+    buildAnswerCards();
+
+    $("barFill").style.width = "100%";
+    $("pctLabel").textContent = "100%";
+  }
+
+  async function copyResult(){
+    const c = calcCounts();
+    const text = [
+      "骨格診断ヒアリング 結果",
+      summaryString(c),
+      "",
+      "回答（質問No-選択肢(記号)）",
+      answersStringInline().replaceAll("  ", ", ")
+    ].join("\n");
+
+    try{
+      await navigator.clipboard.writeText(text);
+      $("copyBtn").textContent = "コピーしました";
+      setTimeout(()=> $("copyBtn").textContent = "結果をコピー", 1400);
+    }catch(e){
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try{
+        document.execCommand("copy");
+        $("copyBtn").textContent = "コピーしました";
+        setTimeout(()=> $("copyBtn").textContent = "結果をコピー", 1400);
+      }catch(_){
+        alert("コピーに失敗しました。ブラウザ設定をご確認ください。");
+      }finally{
+        document.body.removeChild(ta);
+      }
+    }
+  }
+
+  function resetAll(){
+    step = 0;
+    for (let i=0;i<answers.length;i++) answers[i]=null;
+    $("resultCard").style.display = "none";
+    $("quizCard").style.display = "block";
+    render();
+  }
+
+  $("prevBtn").addEventListener("click", () => { if (step>0){ step--; render(); } });
+  $("nextBtn").addEventListener("click", () => {
+    if (answers[step] == null) return;
+    if (step < QUESTIONS.length - 1) { step++; render(); }
+    else { showResult(); }
+  });
+  $("resetBtn").addEventListener("click", resetAll);
+  $("restartBtn").addEventListener("click", resetAll);
+  $("copyBtn").addEventListener("click", copyResult);
+
+  render();
+</script>
+</body>
+</html>
